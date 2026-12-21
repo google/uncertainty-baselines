@@ -347,7 +347,7 @@ def get_density_scores(*,
     # Single model
     # train_embeds shape [batch_size, hidden_size]
     mean_list, cov = ood_utils.compute_mean_and_cov(
-        train_embeds, train_labels, class_ids
+        train_embeds, train_labels, class_ids  # pyrefly: ignore[bad-argument-type]
     )
   else:
     # Ensemble models
@@ -355,7 +355,7 @@ def get_density_scores(*,
     mean_list, cov = [], []
     for m in range(ens_size):  # pyrefly: ignore[unbound-name]
       mu, sigma = ood_utils.compute_mean_and_cov(
-          train_embeds[..., m], train_labels, class_ids
+          train_embeds[..., m], train_labels, class_ids  # pyrefly: ignore[bad-argument-type]
       )
       mean_list.append(mu)
       cov.append(sigma)
@@ -365,8 +365,8 @@ def get_density_scores(*,
     # Single model
     # pool_pre_logits [num_cores, per_core_batch_size, hidden_size]
     pool_pre_logits = pool_pre_logits.reshape(-1, pool_pre_logits.shape[-1])
-    dists = ood_utils.compute_mahalanobis_distance(pool_pre_logits, mean_list,
-                                                   cov)
+    dists = ood_utils.compute_mahalanobis_distance(pool_pre_logits, mean_list,  # pyrefly: ignore[bad-argument-type]
+                                                   cov)  # pyrefly: ignore[bad-argument-type]
     scores = np.array(jax.nn.logsumexp(-dists / 2, axis=-1))
   else:
     # Ensemble models

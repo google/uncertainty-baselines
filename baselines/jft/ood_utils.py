@@ -441,13 +441,13 @@ def eval_ood_metrics(ood_ds,
         if means is not None and cov is not None:
           if not use_ens:
             batch_scores['dists'] = compute_mahalanobis_distance(
-                embeds, means, cov
+                embeds, means, cov  # pyrefly: ignore[bad-argument-type]
             )
           else:
             dists_list = []
             for m in range(ens_size):  # pyrefly: ignore[unbound-name]
               dists = compute_mahalanobis_distance(
-                  embeds[..., m], means[m], cov[m]
+                  embeds[..., m], means[m], cov[m]  # pyrefly: ignore[bad-argument-type]
               )
               dists_list.append(dists)
             batch_scores['dists'] = dists_list
@@ -455,13 +455,13 @@ def eval_ood_metrics(ood_ds,
         if means_background is not None and cov_background is not None:
           if not use_ens:
             batch_scores['dists_background'] = compute_mahalanobis_distance(
-                embeds, means_background, cov_background
+                embeds, means_background, cov_background  # pyrefly: ignore[bad-argument-type]
             )
           else:
             dists_background_list = []
             for m in range(ens_size):  # pyrefly: ignore[unbound-name]
               dists_background = compute_mahalanobis_distance(
-                  embeds[..., m], means_background[m], cov_background[m]
+                  embeds[..., m], means_background[m], cov_background[m]  # pyrefly: ignore[bad-argument-type]
               )
               dists_background_list.append(dists_background)
             batch_scores['dists_background'] = dists_background_list
@@ -501,10 +501,10 @@ def eval_ood_metrics(ood_ds,
         # pre_logits_train shape [sample_size, hidden_size]
         # sample_size = num_batches*batch_size
         means, cov = compute_mean_and_cov(
-            pre_logits_train, labels_train, class_ids
+            pre_logits_train, labels_train, class_ids  # pyrefly: ignore[bad-argument-type]
         )
         means_background, cov_background = compute_mean_and_cov(
-            pre_logits_train, np.zeros_like(labels_train), jnp.array([0])
+            pre_logits_train, np.zeros_like(labels_train), jnp.array([0])  # pyrefly: ignore[bad-argument-type]
         )
       else:
         # Multiple models
@@ -513,11 +513,11 @@ def eval_ood_metrics(ood_ds,
         # pre_logits_train shape [sample_size, hidden_size, ens_size]
         for m in range(ens_size):  # pyrefly: ignore[unbound-name]
           mu, sigma = compute_mean_and_cov(
-              pre_logits_train[..., m], labels_train, class_ids
+              pre_logits_train[..., m], labels_train, class_ids  # pyrefly: ignore[bad-argument-type]
           )
           mu_background, sigma_background = compute_mean_and_cov(
-              pre_logits_train[..., m],
-              np.zeros_like(labels_train),
+              pre_logits_train[..., m],  # pyrefly: ignore[bad-argument-type]
+              np.zeros_like(labels_train),  # pyrefly: ignore[bad-argument-type]
               jnp.array([0]),
           )
           means.append(mu)

@@ -90,7 +90,7 @@ _MetricMap = Dict[str, tf.keras.metrics.Metric]
 
 def _label_count_map(labels) -> Dict[int, int]:
   unique_labels, counts = np.unique(labels, return_counts=True)
-  return dict(zip(unique_labels, counts))
+  return dict(zip(unique_labels, counts))  # pyrefly: ignore[bad-return]
 
 
 def _primary_metric_improved(metrics: _MetricMap, current_best: tf.Tensor,

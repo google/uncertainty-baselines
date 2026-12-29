@@ -1693,8 +1693,8 @@ def _compute_beam_uncertainty(beam_predictions: Sequence[TopkPrediction],
   beam_scores = np.where(null_tokens_mask, NEG_INF, beam_scores)
 
   # Computes sequence-level log_probs, setting null sequence score to NEG_INF.
-  beam_log_probs = np.sum(beam_scores * (beam_scores > NEG_INF), axis=2)
-  beam_seq_len = np.sum(beam_scores > NEG_INF, axis=2, dtype=np.float32)
+  beam_log_probs = np.sum(beam_scores * (beam_scores > NEG_INF), axis=2)  # pyrefly: ignore[unsupported-operation]
+  beam_seq_len = np.sum(beam_scores > NEG_INF, axis=2, dtype=np.float32)  # pyrefly: ignore[unsupported-operation]
   beam_log_probs_normalized = beam_log_probs / beam_seq_len
 
   process_null_beam = (

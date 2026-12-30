@@ -157,20 +157,12 @@ def generate_sequence(num_samples: int,
         'num_dims={}, received {} (len {})'.format(
             num_dims, primes, len(primes)))
 
-  if shuffled_seed_sequence is not None:
-    if len(shuffled_seed_sequence) != num_dims:
-      raise ValueError(
-          'If passing in `shuffled_seed_sequence` it must be the same length '
-          'as num_dims={}, received {} (len {})'.format(
-              num_dims, shuffled_seed_sequence, len(shuffled_seed_sequence)))
-    for d in range(num_dims):
-      if len(shuffled_seed_sequence[d]) != primes[d]:
-        raise ValueError(
-            'If passing in `shuffled_seed_sequence` it must have element `{d}` '
-            'be a sequence of length `primes[{d}]`={expected}, received '
-            '{actual} (len {length})'.format(
-                d=d, expected=primes[d], actual=shuffled_seed_sequence[d],
-                length=shuffled_seed_sequence[d]))
+  if (shuffled_seed_sequence is not None and
+      len(shuffled_seed_sequence) != num_dims):
+    raise ValueError(
+        'If passing in `shuffled_seed_sequence` it must be the same length '
+        'as num_dims={}, received {} (len {})'.format(
+            num_dims, shuffled_seed_sequence, len(shuffled_seed_sequence)))
 
   if primes is None:
     primes = []
@@ -179,6 +171,16 @@ def generate_sequence(num_samples: int,
       primes = generate_primes(1000 * prime_attempts)
       prime_attempts += 1
     primes = primes[-num_dims-1:-1]
+
+  if shuffled_seed_sequence is not None:
+    for d in range(num_dims):
+      if len(shuffled_seed_sequence[d]) != primes[d]:
+        raise ValueError(
+            'If passing in `shuffled_seed_sequence` it must have element `{d}` '
+            'be a sequence of length `primes[{d}]`={expected}, received '
+            '{actual} (len {length})'.format(
+                d=d, expected=primes[d], actual=shuffled_seed_sequence[d],
+                length=len(shuffled_seed_sequence[d])))
 
   # Skip the first `skip` points in the sequence because they can have unwanted
   # correlations.
